@@ -76,24 +76,24 @@ a { color: inherit; text-decoration: none; }
 .links .outline { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Drawings. The colors are the same in light and dark mode, only the page around them changes */
-/* Warm cream, so the red in the drawings stands out */
-.drawing { display: block; width: 100%; aspect-ratio: 440 / 250; background: linear-gradient(150deg in oklab, #fff6ee, #ffd5c4); }
-.drawing text { fill: #2a1512; font-size: 14px; font-weight: 550; }
+/* Cool grey, so the red in the drawings stands out */
+.drawing { display: block; width: 100%; aspect-ratio: 440 / 250; background: linear-gradient(150deg in oklab, #eceef4, #b9bfcf); }
+.drawing text { fill: #1c1d24; font-size: 14px; font-weight: 550; }
 
 /* The stack: three plates, drawn flat and then tilted */
-.leader { fill: none; stroke: rgb(70 25 15 / 0.45); }
-.fall { fill: rgb(120 40 20 / 0.35); filter: blur(9px); }
-.layer { --face: #fff; --edge: #e9cfc4; --rim: #c98f7f; --tile: #fff0ea; }
+.leader { fill: none; stroke: rgb(30 34 50 / 0.4); }
+.fall { fill: rgb(40 46 70 / 0.35); filter: blur(9px); }
+.layer { --face: #fff; --edge: #cdd2de; --rim: #8d94a8; --tile: #eef0f6; }
 .parts { --face: #ff4a36; --edge: #c92a1c; --rim: #ffb3a6; --tile: rgb(255 255 255 / 0.18); }
-.page { --face: #16171d; --edge: #3a3337; --rim: #85757a; }
+.page { --face: #16171d; --edge: #35363f; --rim: #6b6c78; }
 .face { fill: var(--face); stroke: var(--rim); stroke-linejoin: round; }
 .edge { fill: var(--edge); stroke: var(--rim); stroke-linejoin: round; }
 .layer .line { fill: none; stroke: var(--rim); stroke-width: 1.2; opacity: 0.6; }
 .layer .tile { fill: var(--tile); stroke: var(--rim); stroke-width: 1.2; }
 .layer .well { fill: #2a2629; }
 .layer .text { fill: #fff3ea; }
-.data .text { fill: #ff9583; }
-.layer .soft { fill: #85757a; }
+.data .text { fill: #a9b0c2; }
+.layer .soft { fill: #6b6c78; }
 .layer .amber { fill: #f3b95f; }
 .layer .orange { fill: #ff8a3d; }
 .layer .coral { fill: #ff5a45; }
@@ -103,7 +103,7 @@ a { color: inherit; text-decoration: none; }
 /* The box is dark, so its text is white */
 .drawing .box text { fill: #fff; }
 .win { fill: #1c1d24; }
-.shade { fill: rgb(150 50 30 / 0.28); }
+.shade { fill: rgb(40 46 70 / 0.28); }
 .field { fill: #2a2c37; }
 .pill.wait { fill: #4d3b20; }
 .pill.good { fill: #1f4636; }
