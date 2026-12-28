@@ -101,6 +101,8 @@ a { color: inherit; text-decoration: none; }
 .layer .coral { fill: #ff5a45; }
 
 /* Oopsie, and the error that it reads */
+/* A light line around Oopsie, because its frame and the cover are both red */
+.ring { fill: none; stroke: #fff3ea; stroke-width: 26; }
 .drawing .middle { text-anchor: middle; }
 .win { fill: #1c1d24; }
 .shade { fill: rgb(90 6 6 / 0.35); }
