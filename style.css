@@ -1,4 +1,4 @@
-/* The dark colors and the code font come from Oopsdex. The amber comes from the icon, >ux_ */
+/* The dark colors and the font of ">ultradevx_" come from Oopsdex. The amber comes from the icon */
 @font-face {
   font-family: Archivo;
   src: url(/fonts/archivo.woff2) format("woff2");
@@ -23,7 +23,6 @@
   --ink: light-dark(#16171d, #f3f3f5);
   --muted: light-dark(#55565e, #b4b5bd);
   --focus: light-dark(#a36607, #f3b95f);
-  --amber: #f3b95f;
   --smooth: cubic-bezier(0.22, 1, 0.36, 1);
   /* On a big screen everything grows a little, so the page doesn't look lost */
   font-size: clamp(100%, min(0.53rem + 0.52vw, 0.15rem + 1.5vh), 140%);
@@ -76,30 +75,41 @@ a { color: inherit; text-decoration: none; }
 .links svg { width: 1.125rem; height: 1.125rem; fill: currentColor; }
 .links .outline { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 
-/* Drawings. They are dark in both modes, like the top of Oopsdex */
-.drawing { display: block; width: 100%; aspect-ratio: 440 / 250; background: #111217; }
-.card .drawing { border-bottom: 1px solid var(--line); }
-.drawing text { fill: #f3f3f5; font-size: 14px; font-weight: 500; }
-.drawing .code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13.5px; font-weight: 400; white-space: pre; }
-.drawing .quiet { fill: #9b9da8; }
-.drawing .problem { fill: #ff8b7c; }
-.drawing .solved { fill: #7ee8a0; }
+/* Drawings. The colors are the same in light and dark mode, only the page around them changes */
+/* Cool grey, so the red in the drawings stands out */
+.drawing { display: block; width: 100%; aspect-ratio: 440 / 250; background: linear-gradient(150deg in oklab, #eceef4, #b9bfcf); }
+.drawing text { fill: #1c1d24; font-size: 14px; font-weight: 550; }
 
 /* The stack: three plates, drawn flat and then tilted */
-.plate { fill: #1c1d24; stroke: #6a6d7b; stroke-width: 1; stroke-linejoin: round; }
-.edge { fill: #2b2d37; stroke: #6a6d7b; stroke-width: 1; stroke-linejoin: round; }
-.ink { fill: none; stroke: #6a6d7b; stroke-width: 1.4; }
-.ink .solid { fill: #4a4c57; stroke: none; }
-.ink .accent { fill: var(--amber); stroke: none; }
-.guide { fill: none; stroke: #4a4c57; stroke-width: 1; stroke-dasharray: 2 4; }
-.leader { fill: none; stroke: #4a4c57; stroke-width: 1; }
-.missing { fill: none; stroke: var(--amber); stroke-width: 1.25; stroke-dasharray: 4 4; stroke-linejoin: round; }
+.leader { fill: none; stroke: rgb(30 34 50 / 0.4); }
+.fall { fill: rgb(40 46 70 / 0.35); filter: blur(9px); }
+.layer { --face: #fff; --edge: #cdd2de; --rim: #8d94a8; --tile: #eef0f6; }
+.parts { --face: #ff4a36; --edge: #c92a1c; --rim: #ffb3a6; --tile: rgb(255 255 255 / 0.18); }
+.page { --face: #16171d; --edge: #35363f; --rim: #6b6c78; }
+.face { fill: var(--face); stroke: var(--rim); stroke-linejoin: round; }
+.edge { fill: var(--edge); stroke: var(--rim); stroke-linejoin: round; }
+.layer .line { fill: none; stroke: var(--rim); stroke-width: 1.2; opacity: 0.6; }
+.layer .tile { fill: var(--tile); stroke: var(--rim); stroke-width: 1.2; }
+.layer .well { fill: #2a2629; }
+.layer .text { fill: #fff3ea; }
+.data .text { fill: #a9b0c2; }
+.layer .soft { fill: #6b6c78; }
+.layer .amber { fill: #f3b95f; }
+.layer .orange { fill: #ff8a3d; }
+.layer .coral { fill: #ff5a45; }
 
-/* The fix: a file with one line changed */
-.file { fill: #1c1d24; stroke: #30323d; }
-.divider { stroke: #30323d; }
-.removed { fill: rgb(255 95 74 / 0.13); }
-.added { fill: rgb(63 207 110 / 0.13); }
+/* Oopsie, and the error that it reads */
+.drawing .middle { text-anchor: middle; }
+/* The box is dark, so its text is white */
+.drawing .box text { fill: #fff; }
+.win { fill: #1c1d24; }
+.shade { fill: rgb(40 46 70 / 0.28); }
+.field { fill: #2a2c37; }
+.pill.wait { fill: #4d3b20; }
+.pill.good { fill: #1f4636; }
+.drawing .box .wait:is(text) { fill: #f3bd72; }
+.drawing .box .good:is(text) { fill: #7fe0b2; }
+.missing { fill: none; stroke: #c92a1c; stroke-width: 1.5; stroke-dasharray: 5 5; stroke-linejoin: round; }
 
 /* 404 */
 .lost { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 2rem clamp(2rem, 5vw, 4.5rem); }
@@ -132,8 +142,15 @@ a { color: inherit; text-decoration: none; }
 @media (prefers-reduced-motion: no-preference) {
   .layer { animation: rise 0.8s var(--smooth) var(--at) backwards; transition: translate 0.5s var(--smooth); }
   .show { animation: show 0.4s ease-out var(--at) backwards; }
-  .card:is(:hover, :focus-within) .top { translate: 0 -6px; }
-  .card:is(:hover, :focus-within) .bottom { translate: 0 6px; }
+  .type { animation: type 0.9s steps(41) var(--at) backwards; }
+  .eye { animation: look 2.4s var(--smooth) backwards; }
+  .eye, .lid { transition: translate 0.4s var(--smooth); }
+  .card:is(:hover, :focus-within) .page { translate: 0 -6px; }
+  .card:is(:hover, :focus-within) .data { translate: 0 6px; }
+  .card:is(:hover, :focus-within) .lid { translate: 0 -34px; }
+  .card:is(:hover, :focus-within) .eye { translate: 0 -10px; }
 }
 @keyframes rise { from { opacity: 0; translate: 0 18px; } }
 @keyframes show { from { opacity: 0; } }
+@keyframes type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes look { 0%, 12% { translate: 0 -26px; } 30%, 40% { translate: -22px 0; } 60%, 75% { translate: 20px 0; } }
