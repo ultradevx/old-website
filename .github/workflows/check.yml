@@ -45,5 +45,5 @@ jobs:
             --no-progress
             --root-dir ${{ github.workspace }}
             --exclude ^https://www\.linkedin\.com/
-            --exclude ^https://ultradevx\.github\.io/$
+            --exclude ^https://ultradevx\.dev/$
             index.html 404.html README.md
