@@ -1,4 +1,4 @@
-/* The colors, the font and the drawing styles come from ultradevx/portfolio, src/style.css */
+/* The dark colors and the code font come from Oopsdex. The amber comes from the icon, >ux_ */
 @font-face {
   font-family: Archivo;
   src: url(/fonts/archivo.woff2) format("woff2");
@@ -6,23 +6,27 @@
   font-stretch: 62% 125%;
   font-display: swap;
 }
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url(/fonts/jetbrains-mono.woff2) format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
 
 /* light-dark(a, b) uses a in light mode and b in dark mode */
 :root {
   color-scheme: light dark;
-  --sky: light-dark(#eaf2fd, #222d41);
-  --raised: light-dark(#ffffff, #2a364b);
-  --line: light-dark(#dde5f0, #3a475e);
-  --mint: light-dark(#e7f5ef, #233740);
-  --ink: light-dark(#26344e, #e8edf6);
-  /* A little darker than in the portfolio, to stay easy to read on the lilac background */
-  --muted: light-dark(#55647d, #adb9cc);
-  --link: light-dark(#2b62c4, #9dc1fb);
-  --good: light-dark(#1f7a54, #7fd6ad);
-  --wait: light-dark(#a35a08, #f3bd72);
-  --button: light-dark(#2f68cf, #3d74d6);
-  --lift: 0 0.75rem 2rem rgb(40 70 140 / 0.14);
+  --page: light-dark(#f4f4f6, #16171d);
+  --card: light-dark(#ffffff, #1c1d24);
+  --line: light-dark(#d9dae0, #30323d);
+  --line-strong: light-dark(#8b8d99, #6a6d7b);
+  --ink: light-dark(#16171d, #f3f3f5);
+  --muted: light-dark(#55565e, #b4b5bd);
+  --focus: light-dark(#a36607, #f3b95f);
+  --amber: #f3b95f;
   --smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  /* On a big screen everything grows a little, so the page doesn't look lost */
+  font-size: clamp(100%, min(0.53rem + 0.52vw, 0.15rem + 1.5vh), 140%);
 }
 
 * { box-sizing: border-box; }
@@ -32,20 +36,17 @@ body {
   min-height: 100svh;
   margin: 0;
   padding-block: clamp(1.5rem, 4svh, 3rem);
-  background:
-    radial-gradient(40rem 24rem at 82% 30%, light-dark(#e4e0fc, #35386a), transparent),
-    radial-gradient(38rem 24rem at 45% 96%, light-dark(#d3f0e4, #20444a), transparent),
-    var(--sky);
+  background: var(--page);
   color: var(--ink);
-  font: 400 1.0625rem/1.6 Archivo, system-ui, sans-serif;
+  font: 400 1.0625rem/1.55 Archivo, system-ui, sans-serif;
 }
 h1, h2, p, ul { margin: 0; }
 ul { padding: 0; list-style: none; }
-h1 { font-size: clamp(2.1rem, 5vw, 3.9rem); font-stretch: 106%; font-weight: 500; letter-spacing: -0.02em; line-height: 1.05; margin-left: -0.05em; text-wrap: balance; }
-h2 { font-size: 1.5rem; font-stretch: 106%; font-weight: 550; letter-spacing: -0.01em; line-height: 1.3; }
+h1 { margin-left: -0.05em; font-size: clamp(2.1rem, 5vw, 3.9rem); font-stretch: 106%; font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; text-wrap: balance; }
+h2 { font-size: 1.375rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
 p { color: var(--muted); }
-a { color: var(--link); text-decoration: none; }
-:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 
 .wrap { width: min(70rem, 100% - 2.5rem); margin-inline: auto; }
 
@@ -54,67 +55,63 @@ a { color: var(--link); text-decoration: none; }
 .intro, .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
 .intro { align-items: end; }
 .intro p { max-width: 30rem; font-size: 1.125rem; text-wrap: pretty; }
-/* The name people search for, under the full name */
-.handle { display: block; margin-top: 0.35rem; font-size: 0.45em; font-weight: 500; letter-spacing: 0.02em; opacity: 0.7; }
+/* The name people search for, written like the icon: >ultradevx_ */
+.handle { display: flex; align-items: center; width: fit-content; margin: 0.9rem 0 0 0.2rem; font: 500 1.125rem/1.5 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0; color: var(--muted); }
+.handle::before { content: ""; width: 0.42em; height: 0.42em; margin-right: 0.6em; border: solid var(--focus); border-width: 0.14em 0.14em 0 0; rotate: 45deg; }
+.handle::after { content: ""; align-self: end; width: 0.62em; height: 0.14em; margin: 0 0 0.3em 0.12em; background: var(--focus); }
 
-.card { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 1.25rem; background: var(--raised); transition: border-color 0.15s, box-shadow 0.4s var(--smooth); }
+.card { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 0.875rem; background: var(--card); transition: border-color 0.2s; }
 .card-text { display: grid; gap: 0.25rem; padding: 1.25rem 1.5rem 1.5rem; }
-.card-text p { max-width: 27rem; text-wrap: balance; }
-.heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 1rem; }
-.heading span { padding: 0.125rem 0.75rem; border-radius: 2rem; background: var(--mint); color: var(--good); font-size: 0.9375rem; font-weight: 500; }
+.card-text p { max-width: 29rem; text-wrap: pretty; }
 
 /* The link covers its whole card, so you can click anywhere on it */
 .card a::after, .ways a::after { content: ""; position: absolute; inset: 0; }
-:is(.card, .ways li):hover { border-color: var(--link); box-shadow: var(--lift); }
-:is(.card, .ways li):has(:focus-visible) { outline: 2px solid var(--link); outline-offset: 3px; }
+:is(.card, .ways li):hover { border-color: var(--line-strong); }
+:is(.card, .ways li):has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; }
 :is(.card, .ways) a:focus-visible { outline: 0; }
 
 .links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; }
-.links a { display: flex; align-items: center; gap: 0.5rem; padding-block: 0.5rem; border-radius: 0.25rem; color: var(--ink); font-weight: 500; }
-.links a:hover { color: var(--link); text-decoration: underline; text-underline-offset: 0.25em; }
+.links a { display: flex; align-items: center; gap: 0.5rem; padding-block: 0.5rem; border-radius: 0.25rem; color: var(--muted); font-weight: 500; }
+.links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 0.25em; }
 .links svg { width: 1.125rem; height: 1.125rem; fill: currentColor; }
 .links .outline { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 
-/* Drawings */
-.drawing { display: block; width: 100%; aspect-ratio: 440 / 250; background: linear-gradient(140deg, var(--from), var(--to)); }
-.drawing.blue { --from: #4c8df0; --to: #2a5cc4; }
-.drawing.violet { --from: #8a7bf0; --to: #5a48c2; }
-.drawing.sea { --from: #48a5dc; --to: #1f6299; }
-.drawing text { fill: var(--ink); font-size: 13.5px; font-weight: 500; }
-.drawing .title { font-size: 15px; font-weight: 600; }
-.drawing .middle { text-anchor: middle; }
-.drawing .win { fill: var(--raised); }
-.drawing .shade { fill: rgb(16 24 64 / 0.2); }
-.drawing .field { fill: var(--sky); }
-.drawing .avatar { fill: light-dark(#8fa9e6, #6f8bd0); }
-.drawing .pill.good { fill: light-dark(#dcf3e8, #21483f); }
-.drawing .pill.wait { fill: light-dark(#fdeed6, #4d3f2b); }
-.drawing text.good { fill: var(--good); }
-.drawing text.wait { fill: var(--wait); }
-.drawing .bar-line { fill: none; stroke: var(--line); stroke-width: 5; stroke-linecap: round; }
-.drawing .rule { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-linecap: round; }
-.drawing .save { fill: var(--button); stroke: var(--raised); stroke-width: 3; }
-.drawing .arrow { fill: none; stroke: #fff; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
-/* The three layers of the portfolio's icon */
-.top-layer { --face: #f3b95f; --left: #d99a3c; --right: #c08430; }
-.middle-layer { --face: #a9c8f7; --left: #83aaea; --right: #6c95da; }
-.bottom-layer { --face: #5f93e6; --left: #4577cb; --right: #3866b5; }
-.layer path { fill: var(--face); }
-.layer .left { fill: var(--left); }
-.layer .right { fill: var(--right); }
-.missing { fill: none; stroke: #fff; stroke-width: 2; stroke-dasharray: 5 6; stroke-linecap: round; stroke-linejoin: round; }
+/* Drawings. They are dark in both modes, like the top of Oopsdex */
+.drawing { display: block; width: 100%; aspect-ratio: 440 / 250; background: #111217; }
+.card .drawing { border-bottom: 1px solid var(--line); }
+.drawing text { fill: #f3f3f5; font-size: 14px; font-weight: 500; }
+.drawing .code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13.5px; font-weight: 400; white-space: pre; }
+.drawing .quiet { fill: #9b9da8; }
+.drawing .problem { fill: #ff8b7c; }
+.drawing .solved { fill: #7ee8a0; }
+
+/* The stack: three plates, drawn flat and then tilted */
+.plate { fill: #1c1d24; stroke: #6a6d7b; stroke-width: 1; stroke-linejoin: round; }
+.edge { fill: #2b2d37; stroke: #6a6d7b; stroke-width: 1; stroke-linejoin: round; }
+.ink { fill: none; stroke: #6a6d7b; stroke-width: 1.4; }
+.ink .solid { fill: #4a4c57; stroke: none; }
+.ink .accent { fill: var(--amber); stroke: none; }
+.guide { fill: none; stroke: #4a4c57; stroke-width: 1; stroke-dasharray: 2 4; }
+.leader { fill: none; stroke: #4a4c57; stroke-width: 1; }
+.missing { fill: none; stroke: var(--amber); stroke-width: 1.25; stroke-dasharray: 4 4; stroke-linejoin: round; }
+
+/* The fix: a file with one line changed */
+.file { fill: #1c1d24; stroke: #30323d; }
+.divider { stroke: #30323d; }
+.removed { fill: rgb(255 95 74 / 0.13); }
+.added { fill: rgb(63 207 110 / 0.13); }
 
 /* 404 */
 .lost { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 2rem clamp(2rem, 5vw, 4.5rem); }
-.lost .drawing { aspect-ratio: 1; max-height: 78svh; border-radius: 1.5rem; }
+.lost .drawing { aspect-ratio: 1; max-height: 78svh; border: 1px solid var(--line); border-radius: 0.875rem; }
 .message { display: grid; gap: 1rem; }
 .message > p { font-size: 1.125rem; }
-.message > p a { text-decoration: underline; text-underline-offset: 0.25em; }
+.message > p a { color: var(--ink); text-decoration: underline; text-underline-offset: 0.25em; }
 .ways { display: grid; gap: 0.75rem; margin-top: 0.75rem; }
-.ways li { position: relative; display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); align-items: center; gap: 0 1rem; padding: 1rem 1.25rem 1rem 1rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--raised); transition: border-color 0.15s, box-shadow 0.4s var(--smooth); }
-.ways svg { width: 2.75rem; height: 2.75rem; }
-.ways strong { display: block; font-size: 1.125rem; font-weight: 550; line-height: 1.35; }
-.ways p { font-size: 0.9375rem; line-height: 1.5; }
+.ways li { position: relative; display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); align-items: center; gap: 0 1rem; padding: 1rem 1.25rem 1rem 1rem; border: 1px solid var(--line); border-radius: 0.875rem; background: var(--card); transition: border-color 0.2s; }
+.ways :is(svg, img) { display: block; width: 2.75rem; height: 2.75rem; }
+.ways strong { display: block; font-size: 1.125rem; font-weight: 600; line-height: 1.35; }
+.ways p { font-size: 0.9375rem; line-height: 1.5; text-wrap: pretty; }
 
 /* On a short laptop screen the drawings get lower, so the page still fits */
 @media (min-width: 44.01rem) {
@@ -124,7 +121,8 @@ a { color: var(--link); text-decoration: none; }
   body { align-content: start; }
   h1 { font-size: min(2.5rem, 10vw); }
   .intro, .cards, .lost { grid-template-columns: minmax(0, 1fr); }
-  .intro { gap: 0.875rem; }
+  .intro { gap: 1.125rem; }
+  .handle { margin-top: 0.6rem; font-size: 1rem; }
   .card-text { padding: 1.125rem 1.25rem 1.25rem; }
   .lost .drawing { aspect-ratio: 3 / 2; }
 }
@@ -132,20 +130,10 @@ a { color: var(--link); text-decoration: none; }
 /* Motion: the drawings build themselves once and stay still. They answer when you point at a
    card or reach it with the keyboard. People who turn motion off see the finished drawings. */
 @media (prefers-reduced-motion: no-preference) {
-  .layer { animation: drop 0.7s var(--smooth) var(--at) backwards; transition: translate 0.5s var(--smooth); }
+  .layer { animation: rise 0.8s var(--smooth) var(--at) backwards; transition: translate 0.5s var(--smooth); }
   .show { animation: show 0.4s ease-out var(--at) backwards; }
-  .type { animation: type 0.9s steps(41) var(--at) backwards; }
-  .eye { animation: look 2.4s var(--smooth) backwards; transition: translate 0.4s var(--smooth); }
-  .lid { transition: translate 0.4s var(--smooth); }
-  .sheet { transition: translate 0.5s var(--smooth); }
-
-  .card:is(:hover, :focus-within) .top-layer { translate: 0 -7px; }
-  .card:is(:hover, :focus-within) .bottom-layer { translate: 0 7px; }
-  .card:is(:hover, :focus-within) .sheet { translate: 0 -6px; }
-  .card:is(:hover, :focus-within) .lid { translate: 0 -34px; }
-  .card:is(:hover, :focus-within) .eye { translate: 0 -10px; }
+  .card:is(:hover, :focus-within) .top { translate: 0 -6px; }
+  .card:is(:hover, :focus-within) .bottom { translate: 0 6px; }
 }
-@keyframes drop { from { opacity: 0; translate: 0 -36px; } }
+@keyframes rise { from { opacity: 0; translate: 0 18px; } }
 @keyframes show { from { opacity: 0; } }
-@keyframes type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
-@keyframes look { 0%, 12% { translate: 0 -26px; } 30%, 40% { translate: -22px 0; } 60%, 75% { translate: 20px 0; } }
