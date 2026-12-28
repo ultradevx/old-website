@@ -19,6 +19,7 @@ It is plain HTML and CSS, without a framework or a build step.
 | `.github/workflows/check.yml` | Checks the HTML and the links on every pull request |
 | `.nojekyll` | Tells GitHub Pages to publish the files as they are |
 | `CNAME` | The domain of the site, `ultradevx.dev` |
+| `robots.txt`, `sitemap.xml` | Tell search engines that they may read the site, and which pages it has |
 
 ## Run it
 
