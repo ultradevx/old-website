@@ -1,9 +1,9 @@
 # ultradevx.github.io
 
-The home page of Mohammed Khalid, at https://ultradevx.github.io/. It links to two projects:
+The home page of Mohammed Khalid, at https://ultradevx.dev/. It links to two projects:
 
-- [Portfolio](https://ultradevx.github.io/portfolio/), from [ultradevx/portfolio](https://github.com/ultradevx/portfolio)
-- [Oopsdex](https://ultradevx.github.io/oopsdex/), from [ultradevx/oopsdex](https://github.com/ultradevx/oopsdex)
+- [Portfolio](https://portfolio.ultradevx.dev/), from [ultradevx/portfolio](https://github.com/ultradevx/portfolio)
+- [Oopsdex](https://oopsdex.ultradevx.dev/), from [ultradevx/oopsdex](https://github.com/ultradevx/oopsdex)
 
 It is plain HTML and CSS, without a framework or a build step.
 
@@ -18,6 +18,7 @@ It is plain HTML and CSS, without a framework or a build step.
 | `fonts/` | The Archivo font and its license |
 | `.github/workflows/check.yml` | Checks the HTML and the links on every pull request |
 | `.nojekyll` | Tells GitHub Pages to publish the files as they are |
+| `CNAME` | The domain of the site, `ultradevx.dev` |
 
 ## Run it
 
@@ -30,3 +31,5 @@ Then open `localhost:8000` in a browser.
 ## Publish
 
 GitHub Pages publishes the `master` branch after every merge.
+
+The file `CNAME` gives the site its own domain, `ultradevx.dev`. The domain is at Cloudflare, and its DNS points to GitHub Pages. The projects have their own subdomains: `portfolio.ultradevx.dev` and `oopsdex.ultradevx.dev`.
