@@ -76,18 +76,15 @@ a { color: inherit; text-decoration: none; }
 .links .outline { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Drawings. The colors are the same in light and dark mode, only the page around them changes */
-.drawing { display: block; width: 100%; aspect-ratio: 440 / 250; }
-/* Deep red, with a small warm light behind the plates */
-.drawing.red { background: radial-gradient(48% 80% at 76% 34%, #f4683a, rgb(232 62 40 / 0.55) 55%, transparent), linear-gradient(140deg, #c92a20, #8a1022); }
-/* Red to deep red. It is darker than the frame of Oopsie, so the face stays clear */
-.drawing.ember { background: radial-gradient(60% 80% at 0% 0%, #ee6a35, transparent), linear-gradient(150deg, #cf2f22, #8a1022); }
-.drawing text { fill: #fff; font-size: 14px; font-weight: 550; }
+/* Warm cream, so the red in the drawings stands out */
+.drawing { display: block; width: 100%; aspect-ratio: 440 / 250; background: linear-gradient(150deg in oklab, #fff6ee, #ffd5c4); }
+.drawing text { fill: #2a1512; font-size: 14px; font-weight: 550; }
 
 /* The stack: three plates, drawn flat and then tilted */
-.leader { fill: none; stroke: rgb(255 255 255 / 0.5); }
-.fall { fill: rgb(60 0 12 / 0.55); filter: blur(9px); }
-.layer { --face: rgb(82 8 22 / 0.72); --edge: rgb(255 176 140 / 0.5); --rim: rgb(255 214 190 / 0.75); --tile: rgb(255 255 255 / 0.12); }
-.parts { --face: rgb(206 48 34 / 0.82); }
+.leader { fill: none; stroke: rgb(70 25 15 / 0.45); }
+.fall { fill: rgb(120 40 20 / 0.35); filter: blur(9px); }
+.layer { --face: #fff; --edge: #e9cfc4; --rim: #c98f7f; --tile: #fff0ea; }
+.parts { --face: #ff4a36; --edge: #c92a1c; --rim: #ffb3a6; --tile: rgb(255 255 255 / 0.18); }
 .page { --face: #16171d; --edge: #3a3337; --rim: #85757a; }
 .face { fill: var(--face); stroke: var(--rim); stroke-linejoin: round; }
 .edge { fill: var(--edge); stroke: var(--rim); stroke-linejoin: round; }
@@ -95,23 +92,24 @@ a { color: inherit; text-decoration: none; }
 .layer .tile { fill: var(--tile); stroke: var(--rim); stroke-width: 1.2; }
 .layer .well { fill: #2a2629; }
 .layer .text { fill: #fff3ea; }
+.data .text { fill: #ff9583; }
 .layer .soft { fill: #85757a; }
 .layer .amber { fill: #f3b95f; }
 .layer .orange { fill: #ff8a3d; }
 .layer .coral { fill: #ff5a45; }
 
 /* Oopsie, and the error that it reads */
-/* A light line around Oopsie, because its frame and the cover are both red */
-.ring { fill: none; stroke: #fff3ea; stroke-width: 26; }
 .drawing .middle { text-anchor: middle; }
+/* The box is dark, so its text is white */
+.drawing .box text { fill: #fff; }
 .win { fill: #1c1d24; }
-.shade { fill: rgb(90 6 6 / 0.35); }
+.shade { fill: rgb(150 50 30 / 0.28); }
 .field { fill: #2a2c37; }
 .pill.wait { fill: #4d3b20; }
 .pill.good { fill: #1f4636; }
-.drawing text.wait { fill: #f3bd72; }
-.drawing text.good { fill: #7fe0b2; }
-.missing { fill: none; stroke: #fff; stroke-width: 1.5; stroke-dasharray: 5 5; stroke-linejoin: round; }
+.drawing .box .wait:is(text) { fill: #f3bd72; }
+.drawing .box .good:is(text) { fill: #7fe0b2; }
+.missing { fill: none; stroke: #c92a1c; stroke-width: 1.5; stroke-dasharray: 5 5; stroke-linejoin: round; }
 
 /* 404 */
 .lost { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 2rem clamp(2rem, 5vw, 4.5rem); }
