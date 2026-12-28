@@ -76,33 +76,34 @@ a { color: inherit; text-decoration: none; }
 .links .outline { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Drawings. The colors are the same in light and dark mode, only the page around them changes */
-.drawing { display: block; width: 100%; aspect-ratio: 440 / 250; background: linear-gradient(140deg, var(--from), var(--to)); }
-.drawing.blue { --from: #4284ec; --to: #1f3f9e; }
-.drawing.violet { --from: #8a7bf0; --to: #4c3aae; }
+.drawing { display: block; width: 100%; aspect-ratio: 440 / 250; }
+/* Deep red, with an orange light behind the plates */
+.drawing.red { background: radial-gradient(52% 85% at 76% 34%, #ffa143, rgb(255 110 50 / 0.55) 55%, transparent), linear-gradient(140deg, #d23a22, #a01526); }
+/* From orange to red. The orange is behind Oopsie, because its frame is red */
+.drawing.orange { background: radial-gradient(70% 90% at 50% 0%, #ffc45c, transparent), linear-gradient(160deg, #ff9438, #d42a1e); }
 .drawing text { fill: #fff; font-size: 14px; font-weight: 550; }
 
 /* The stack: three plates, drawn flat and then tilted */
 .leader { fill: none; stroke: rgb(255 255 255 / 0.5); }
-.fall { fill: rgb(10 18 66 / 0.45); filter: blur(9px); }
-.layer { --face: rgb(20 38 110 / 0.62); --edge: rgb(150 185 255 / 0.55); --rim: rgb(200 220 255 / 0.75); --tile: rgb(255 255 255 / 0.12); }
-.parts { --face: rgb(64 112 226 / 0.72); }
-.page { --face: #16171d; --edge: #3b3f55; --rim: #6d7290; }
+.fall { fill: rgb(60 0 12 / 0.55); filter: blur(9px); }
+.layer { --face: rgb(82 8 22 / 0.72); --edge: rgb(255 176 140 / 0.5); --rim: rgb(255 214 190 / 0.75); --tile: rgb(255 255 255 / 0.12); }
+.parts { --face: rgb(206 48 34 / 0.82); }
+.page { --face: #16171d; --edge: #3a3337; --rim: #85757a; }
 .face { fill: var(--face); stroke: var(--rim); stroke-linejoin: round; }
 .edge { fill: var(--edge); stroke: var(--rim); stroke-linejoin: round; }
 .layer .line { fill: none; stroke: var(--rim); stroke-width: 1.2; opacity: 0.6; }
 .layer .tile { fill: var(--tile); stroke: var(--rim); stroke-width: 1.2; }
-.layer .well { fill: #262831; }
-.layer .text { fill: #e8edf9; }
-.layer .soft { fill: #6d7290; }
+.layer .well { fill: #2a2629; }
+.layer .text { fill: #fff3ea; }
+.layer .soft { fill: #85757a; }
 .layer .amber { fill: #f3b95f; }
-.layer .sky { fill: #6ea8ff; }
-.layer .mint { fill: #7fe0b2; }
-.layer .violet { fill: #a08bff; }
+.layer .orange { fill: #ff8a3d; }
+.layer .coral { fill: #ff5a45; }
 
 /* Oopsie, and the error that it reads */
 .drawing .middle { text-anchor: middle; }
 .win { fill: #1c1d24; }
-.shade { fill: rgb(20 12 70 / 0.3); }
+.shade { fill: rgb(90 6 6 / 0.35); }
 .field { fill: #2a2c37; }
 .pill.wait { fill: #4d3b20; }
 .pill.good { fill: #1f4636; }
