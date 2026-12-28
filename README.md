@@ -15,6 +15,7 @@ It is plain HTML and CSS, without a framework or a build step.
 | `404.html` | The page for a wrong address |
 | `style.css` | The style of both pages. The colors come from the portfolio |
 | `icon.svg`, `share.png` | The browser tab icon, and the picture shown when someone shares the link |
+| `favicon-48.png`, `favicon-96.png`, `icon-192.png`, `apple-touch-icon.png` | The same icon as PNG, for search results and phones |
 | `fonts/` | The Archivo font and its license |
 | `.github/workflows/check.yml` | Checks the HTML and the links on every pull request |
 | `.nojekyll` | Tells GitHub Pages to publish the files as they are |
