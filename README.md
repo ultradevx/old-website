@@ -13,10 +13,10 @@ It is plain HTML and CSS, without a framework or a build step.
 | --- | --- |
 | `index.html` | The home page |
 | `404.html` | The page for a wrong address |
-| `style.css` | The style of both pages. The colors come from the portfolio |
+| `style.css` | The style of both pages. The dark colors come from Oopsdex |
 | `icon.svg`, `share.png` | The browser tab icon, and the picture shown when someone shares the link |
 | `favicon-48.png`, `favicon-96.png`, `icon-192.png`, `apple-touch-icon.png` | The same icon as PNG, for search results and phones |
-| `fonts/` | The Archivo font and its license |
+| `fonts/` | The fonts Archivo (text) and JetBrains Mono (code), and their licenses |
 | `.github/workflows/check.yml` | Checks the HTML and the links on every pull request |
 | `.nojekyll` | Tells GitHub Pages to publish the files as they are |
 | `CNAME` | The domain of the site, `ultradevx.dev` |
