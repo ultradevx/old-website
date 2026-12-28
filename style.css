@@ -77,10 +77,10 @@ a { color: inherit; text-decoration: none; }
 
 /* Drawings. The colors are the same in light and dark mode, only the page around them changes */
 .drawing { display: block; width: 100%; aspect-ratio: 440 / 250; }
-/* Deep red, with an orange light behind the plates */
-.drawing.red { background: radial-gradient(52% 85% at 76% 34%, #ffa143, rgb(255 110 50 / 0.55) 55%, transparent), linear-gradient(140deg, #d23a22, #a01526); }
-/* From orange to red. The orange is behind Oopsie, because its frame is red */
-.drawing.orange { background: radial-gradient(70% 90% at 50% 0%, #ffc45c, transparent), linear-gradient(160deg, #ff9438, #d42a1e); }
+/* Deep red, with a small warm light behind the plates */
+.drawing.red { background: radial-gradient(48% 80% at 76% 34%, #f4683a, rgb(232 62 40 / 0.55) 55%, transparent), linear-gradient(140deg, #c92a20, #8a1022); }
+/* Red to deep red. It is darker than the frame of Oopsie, so the face stays clear */
+.drawing.ember { background: radial-gradient(60% 80% at 0% 0%, #ee6a35, transparent), linear-gradient(150deg, #cf2f22, #8a1022); }
 .drawing text { fill: #fff; font-size: 14px; font-weight: 550; }
 
 /* The stack: three plates, drawn flat and then tilted */
