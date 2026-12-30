@@ -90,16 +90,15 @@ a { color: inherit; text-decoration: none; }
 .layer .coral { fill: #ff5a45; }
 
 /* Oopsie, and the error that it reads */
-.drawing .middle { text-anchor: middle; }
-/* The box is dark, so its text is white */
-.drawing .box text { fill: #fff; }
+/* The box is dark, so its words are white */
+.words { fill: #fff; }
 .win { fill: #1c1d24; }
 .shade { fill: rgb(40 46 70 / 0.28); }
 .field { fill: #2a2c37; }
 .pill.wait { fill: #4d3b20; }
 .pill.good { fill: #1f4636; }
-.drawing .box .wait:is(text) { fill: #f3bd72; }
-.drawing .box .good:is(text) { fill: #7fe0b2; }
+.words.wait { fill: #f3bd72; }
+.words.good { fill: #7fe0b2; }
 .missing { fill: none; stroke: #c92a1c; stroke-width: 1.5; stroke-dasharray: 5 5; stroke-linejoin: round; }
 
 /* 404 */
