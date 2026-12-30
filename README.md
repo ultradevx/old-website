@@ -17,6 +17,7 @@ It is plain HTML and CSS, without a framework or a build step.
 | `logo.svg` | The Ultradevx logo |
 | `icon.svg`, `share.png` | The browser tab icon, and the picture shown when someone shares the link |
 | `favicon-48.png`, `favicon-96.png`, `icon-192.png`, `apple-touch-icon.png` | The same icon as PNG, for search results and phones |
+| `favicon.ico` | The same icon, for programs that only look for this file |
 | `fonts/` | The font Archivo and its license |
 | `.github/workflows/check.yml` | Checks the HTML and the links on every pull request |
 | `.nojekyll` | Tells GitHub Pages to publish the files as they are |
