@@ -14,8 +14,9 @@ It is plain HTML and CSS, without a framework or a build step.
 | `index.html` | The home page |
 | `404.html` | The page for a wrong address |
 | `style.css` | The style of both pages. The black is the one from the logo |
-| `logo.svg` | The Ultradevx logo |
-| `icon.svg`, `share.png` | The browser tab icon, and the picture shown when someone shares the link |
+| `ultradevx-logo.svg` | The Ultradevx logo on the page |
+| `ultradevx-logo.png`, `ultradevx-logo-with-name.png` | The logo for Google Images. The page tells Google about them in `sitemap.xml` and at the top of `index.html` |
+| `icon.svg`, `ultradevx-share.png` | The browser tab icon, and the picture shown when someone shares the link |
 | `favicon-48.png`, `favicon-96.png`, `icon-192.png`, `apple-touch-icon.png` | The same icon as PNG, for search results and phones |
 | `favicon.ico` | The same icon, for programs that only look for this file |
 | `fonts/` | The font Archivo and its license |
