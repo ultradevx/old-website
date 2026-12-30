@@ -1,4 +1,4 @@
-/* The dark colors and the font of ">ultradevx_" come from Oopsdex. The amber comes from the icon */
+/* The black is the one from the Ultradevx logo */
 @font-face {
   font-family: Archivo;
   src: url(/fonts/archivo.woff2) format("woff2");
@@ -6,19 +6,12 @@
   font-stretch: 62% 125%;
   font-display: swap;
 }
-@font-face {
-  font-family: "JetBrains Mono";
-  src: url(/fonts/jetbrains-mono.woff2) format("woff2");
-  font-weight: 400 700;
-  font-display: swap;
-}
-
 /* light-dark(a, b) uses a in light mode and b in dark mode */
 :root {
   color-scheme: light dark;
-  --page: light-dark(#f4f4f6, #16171d);
-  --card: light-dark(#ffffff, #1c1d24);
-  --line: light-dark(#d9dae0, #30323d);
+  --page: light-dark(#f4f4f6, #0f1118);
+  --card: light-dark(#ffffff, #171a24);
+  --line: light-dark(#d9dae0, #2b2f3d);
   --line-strong: light-dark(#8b8d99, #6a6d7b);
   --ink: light-dark(#16171d, #f3f3f5);
   --muted: light-dark(#55565e, #b4b5bd);
@@ -54,10 +47,9 @@ a { color: inherit; text-decoration: none; }
 .intro, .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
 .intro { align-items: end; }
 .intro p { max-width: 30rem; font-size: 1.125rem; text-wrap: pretty; }
-/* The name people search for, written like the icon: >ultradevx_ */
-.handle { display: flex; align-items: center; width: fit-content; margin: 0.9rem 0 0 0.2rem; font: 500 1.125rem/1.5 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0; color: var(--muted); }
-.handle::before { content: ""; width: 0.42em; height: 0.42em; margin-right: 0.6em; border: solid var(--focus); border-width: 0.14em 0.14em 0 0; rotate: 45deg; }
-.handle::after { content: ""; align-self: end; width: 0.62em; height: 0.14em; margin: 0 0 0.3em 0.12em; background: var(--focus); }
+/* The logo, under my name */
+.logo { display: block; margin: 1.1rem 0 0 0.05em; line-height: 0; }
+.logo img { width: auto; height: 2.25rem; }
 
 .card { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 0.875rem; background: var(--card); transition: border-color 0.2s; }
 .card-text { display: grid; gap: 0.25rem; padding: 1.25rem 1.5rem 1.5rem; }
@@ -132,7 +124,7 @@ a { color: inherit; text-decoration: none; }
   h1 { font-size: min(2.5rem, 10vw); }
   .intro, .cards, .lost { grid-template-columns: minmax(0, 1fr); }
   .intro { gap: 1.125rem; }
-  .handle { margin-top: 0.6rem; font-size: 1rem; }
+  .logo img { height: 2rem; }
   .card-text { padding: 1.125rem 1.25rem 1.25rem; }
   .lost .drawing { aspect-ratio: 3 / 2; }
 }
