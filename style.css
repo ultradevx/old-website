@@ -6,16 +6,16 @@
   font-stretch: 62% 125%;
   font-display: swap;
 }
-/* light-dark(a, b) uses a in light mode and b in dark mode */
+/* The page is always black, also when the device is in light mode */
 :root {
-  color-scheme: light dark;
-  --page: light-dark(#f4f4f6, #0f1118);
-  --card: light-dark(#ffffff, #171a24);
-  --line: light-dark(#d9dae0, #2b2f3d);
-  --line-strong: light-dark(#8b8d99, #6a6d7b);
-  --ink: light-dark(#16171d, #f3f3f5);
-  --muted: light-dark(#55565e, #b4b5bd);
-  --focus: light-dark(#a36607, #f3b95f);
+  color-scheme: dark;
+  --page: #0f1118;
+  --card: #171a24;
+  --line: #2b2f3d;
+  --line-strong: #6a6d7b;
+  --ink: #f3f3f5;
+  --muted: #b4b5bd;
+  --focus: #f3b95f;
   --smooth: cubic-bezier(0.22, 1, 0.36, 1);
   /* On a big screen everything grows a little, so the page doesn't look lost */
   font-size: clamp(100%, min(0.53rem + 0.52vw, 0.15rem + 1.5vh), 140%);
@@ -48,8 +48,7 @@ a { color: inherit; text-decoration: none; }
 .intro { align-items: end; }
 .intro p { max-width: 30rem; font-size: 1.125rem; text-wrap: pretty; }
 /* The logo, under my name */
-.logo { display: block; margin: 1.1rem 0 0 0.05em; line-height: 0; }
-.logo img { width: auto; height: 2.25rem; }
+.logo { display: block; width: auto; height: 2.25rem; margin: 1.1rem 0 0 0.05em; }
 
 .card { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 0.875rem; background: var(--card); transition: border-color 0.2s; }
 .card-text { display: grid; gap: 0.25rem; padding: 1.25rem 1.5rem 1.5rem; }
@@ -67,7 +66,7 @@ a { color: inherit; text-decoration: none; }
 .links svg { width: 1.125rem; height: 1.125rem; fill: currentColor; }
 .links .outline { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 
-/* Drawings. The colors are the same in light and dark mode, only the page around them changes */
+/* Drawings */
 /* Cool grey, so the red in the drawings stands out */
 .drawing { display: block; width: 100%; aspect-ratio: 440 / 250; background: linear-gradient(150deg in oklab, #eceef4, #b9bfcf); }
 .drawing text { fill: #1c1d24; font-size: 14px; font-weight: 550; }
@@ -124,7 +123,7 @@ a { color: inherit; text-decoration: none; }
   h1 { font-size: min(2.5rem, 10vw); }
   .intro, .cards, .lost { grid-template-columns: minmax(0, 1fr); }
   .intro { gap: 1.125rem; }
-  .logo img { height: 2rem; }
+  .logo { height: 2rem; }
   .card-text { padding: 1.125rem 1.25rem 1.25rem; }
   .lost .drawing { aspect-ratio: 3 / 2; }
 }
