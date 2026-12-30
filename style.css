@@ -1,4 +1,4 @@
-/* The dark colors and the font of ">ultradevx_" come from Oopsdex. The amber comes from the icon */
+/* The black is the one from the Ultradevx logo */
 @font-face {
   font-family: Archivo;
   src: url(/fonts/archivo.woff2) format("woff2");
@@ -9,9 +9,9 @@
 /* light-dark(a, b) uses a in light mode and b in dark mode */
 :root {
   color-scheme: light dark;
-  --page: light-dark(#f4f4f6, #16171d);
-  --card: light-dark(#ffffff, #1c1d24);
-  --line: light-dark(#d9dae0, #30323d);
+  --page: light-dark(#f4f4f6, #0f1118);
+  --card: light-dark(#ffffff, #171a24);
+  --line: light-dark(#d9dae0, #2b2f3d);
   --line-strong: light-dark(#8b8d99, #6a6d7b);
   --ink: light-dark(#16171d, #f3f3f5);
   --muted: light-dark(#55565e, #b4b5bd);
