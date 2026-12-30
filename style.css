@@ -17,8 +17,8 @@
   --muted: #b4b5bd;
   --focus: #f3b95f;
   --smooth: cubic-bezier(0.22, 1, 0.36, 1);
-  /* On a big screen everything grows a little, so the page doesn't look lost */
-  font-size: clamp(100%, min(0.53rem + 0.52vw, 0.15rem + 1.5vh), 140%);
+  /* On a big screen everything grows, up to twice the size on a 4K monitor, so the page doesn't look lost */
+  font-size: clamp(100%, min(max(0.53rem + 0.52vw, 0.85vw), 0.15rem + 1.5vh), 200%);
 }
 
 * { box-sizing: border-box; }
