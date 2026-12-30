@@ -14,7 +14,7 @@ It is plain HTML and CSS, without a framework or a build step.
 | `index.html` | The home page |
 | `404.html` | The page for a wrong address |
 | `style.css` | The style of both pages. The black is the one from the logo |
-| `logo.svg`, `logo-dark.svg` | The Ultradevx logo, for light and dark pages |
+| `logo.svg` | The Ultradevx logo |
 | `icon.svg`, `share.png` | The browser tab icon, and the picture shown when someone shares the link |
 | `favicon-48.png`, `favicon-96.png`, `icon-192.png`, `apple-touch-icon.png` | The same icon as PNG, for search results and phones |
 | `fonts/` | The font Archivo and its license |
