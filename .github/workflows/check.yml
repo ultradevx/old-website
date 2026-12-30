@@ -35,15 +35,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       # Opens every link in these files and fails if one is broken.
-      # --root-dir  says where a path like /style.css starts: in this folder
       # --exclude   skips two addresses:
       #   1. LinkedIn, because it blocks robots. Check that link by hand
-      #   2. this site's own address, because it only changes after the merge
+      #   2. ultradevx.dev, so this check also works while the website is offline
       - uses: lycheeverse/lychee-action@v2
         with:
           args: >-
             --no-progress
-            --root-dir ${{ github.workspace }}
             --exclude ^https://www\.linkedin\.com/
             --exclude ^https://ultradevx\.dev/$
             index.html 404.html README.md
